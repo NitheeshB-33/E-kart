@@ -1,0 +1,62 @@
+<section>
+
+  <div class="container">
+
+  
+
+    <table class="table mt-5" id="ordersTable">
+      <thead>
+        <tr>
+          <th scope="col">UserId</th>
+          <th scope="col">Date</th>
+          <th>Address</th>
+          <th>Pincode</th>
+          <th>Mobile</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Payment</th>
+          <th>Status</th>
+          <th>View</th>
+          <th>Action</th>
+          <th>Approve</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each orders}}
+        <tr>
+          <td>{{this.userId}}</td>
+          <td>{{this.date}}</td>
+          <td>{{this.deliveryDetails.address}}</td>
+          <td>{{this.deliveryDetails.pincode}}</td>
+          <td>{{this.deliveryDetails.mobile}}</td>
+          <td>{{this.totalAmount}}</td>
+          <td>{{this.paymentMethod}}</td>
+          <td>{{this.status}}</td>
+          <td>
+            <a href="/view-order-products/{{this._id}}" class="btn btn-primary">View Products</a>
+          </td>
+          <td>
+            <a href="#" class="btn btn-danger">Cancel</a>
+          </td>
+          
+          <td>
+          {{#if (eq this.status "shipped")}}   {{!--eq is deafault thing in handlebars that defined in app.js --}}
+            <button class="btn btn-success" disabled>Shipped</button>
+          {{else}}
+            <a href="/admin/update-order-status/{{this._id}}" class="btn btn-success">Ship</a>
+          {{/if}}
+          </td>
+
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+  </div>
+
+</section>
+
+<script> //product searching
+  $(function () {
+    $('#ordersTable').DataTable();
+} );
+</script>
